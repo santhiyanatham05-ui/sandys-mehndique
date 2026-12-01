@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3eb">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Sign In | Sandy's Mehndique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/admin-login.js" defer></script>
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#admin-login">Skip to sign in</a>
+  <main class="admin-login-page" id="admin-login">
+    <section class="admin-login-card" aria-labelledby="admin-login-title">
+      <a class="admin-wordmark" href="index.html">Sandy's Mehndique</a>
+      <p class="eyebrow">Private workspace</p>
+      <h1 id="admin-login-title">Admin sign in</h1>
+      <p class="admin-login-copy">Sign in with an authorized admin account to manage booking requests.</p>
+      <form class="admin-login-form" id="admin-login-form">
+        <div class="field">
+          <label for="admin-email">Email address</label>
+          <input id="admin-email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="button button-dark" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+        <p class="admin-feedback" data-login-feedback role="status" aria-live="polite"></p>
+      </form>
+      <a class="admin-back-link" href="index.html">Return to Sandy's Mehndique</a>
+    </section>
+  </main>
+</body>
+</html>

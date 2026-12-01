@@ -1,0 +1,67 @@
+{
+  "categories": [
+    {
+      "id": "bridal",
+      "name": "Bridal",
+      "images": [
+        "bridal/bridal mehendi1.png",
+        "bridal/bridal mehendi2.png"
+      ]
+    },
+    {
+      "id": "arabic",
+      "name": "Arabic",
+      "images": [
+        "arabic/arabic.png"
+      ]
+    },
+    {
+      "id": "traditional",
+      "name": "Traditional",
+      "images": [
+        "traditional/traditional mehendi 2.png",
+        "traditional/traditional mehendi1.png",
+        "traditional/traditional mehendi3.png"
+      ]
+    },
+    {
+      "id": "simple",
+      "name": "Simple",
+      "images": [
+        "simple/simple mehandi 6.png",
+        "simple/simple mehandi7.png",
+        "simple/simple mehendi1.png",
+        "simple/simple mehendi2.png",
+        "simple/simple mehendi3.png",
+        "simple/simple mehendi4.png",
+        "simple/simple mehendi5.png",
+        "simple/simple Mehendi8.png"
+      ]
+    },
+    {
+      "id": "engagement",
+      "name": "Engagement",
+      "images": [
+        "engagement/engagement mehendi1.png",
+        "engagement/engagement mehendi2.png",
+        "engagement/engagement mehendi3.png",
+        "engagement/engagement mehendi4.png"
+      ]
+    },
+    {
+      "id": "party",
+      "name": "Party",
+      "images": [
+        "party/party mehendi.png"
+      ]
+    },
+    {
+      "id": "baby-shower",
+      "name": "Baby Shower",
+      "images": [
+        "baby-shower/baby shower 1.png",
+        "baby-shower/baby shower2.png"
+      ]
+    }
+  ]
+}

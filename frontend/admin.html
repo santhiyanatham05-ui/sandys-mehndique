@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3eb">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Booking Admin | Sandy's Mehndique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/admin.js" defer></script>
+  <script src="js/admin-gallery.js" defer></script>
+  <script src="js/admin-requests.js" defer></script>
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#admin-main">Skip to bookings</a>
+  <div class="admin-app" data-admin-app hidden>
+    <header class="admin-header">
+      <a class="admin-wordmark" href="index.html">Sandy's Mehndique</a>
+      <div class="admin-header-actions">
+        <span class="admin-access-label">Authorized admin</span>
+        <button class="admin-button admin-button-quiet" type="button" data-logout>Log out</button>
+      </div>
+    </header>
+    <main class="admin-main" id="admin-main">
+      <div class="admin-title-row">
+        <div>
+          <p class="eyebrow">Private workspace</p>
+          <h1>Booking requests</h1>
+          <p class="admin-subtitle">Manage bookings, gallery photos, design requests and customer enquiries.</p>
+        </div>
+        <button class="admin-button" type="button" data-refresh>Refresh bookings</button>
+      </div>
+      <section class="admin-summary-grid" aria-label="Dashboard counters">
+        <article class="admin-summary-card">
+          <span class="admin-summary-value" data-count-pending-bookings>—</span>
+          <h2>Pending bookings</h2>
+        </article>
+        <article class="admin-summary-card">
+          <span class="admin-summary-value" data-count-new-design-requests>—</span>
+          <h2>New design requests</h2>
+        </article>
+        <article class="admin-summary-card">
+          <span class="admin-summary-value" data-count-new-enquiries>—</span>
+          <h2>New enquiries</h2>
+        </article>
+      </section>
+      <div class="admin-controls" aria-label="Booking search and filters">
+        <div class="field admin-search-field">
+          <label for="booking-search">Search bookings</label>
+          <input id="booking-search" type="search" placeholder="Name, phone, service or location">
+        </div>
+        <div class="field admin-filter-field">
+          <label for="booking-status-filter">Filter by status</label>
+          <select id="booking-status-filter">
+            <option value="all">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+      </div>
+      <p class="admin-feedback" data-dashboard-feedback role="status" aria-live="polite"></p>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <caption class="sr-only">Booking requests and their statuses</caption>
+          <thead>
+            <tr>
+              <th scope="col">Customer</th>
+              <th scope="col">Phone</th>
+              <th scope="col">Service</th>
+              <th scope="col">Event date</th>
+              <th scope="col">Time</th>
+              <th scope="col">Location</th>
+              <th scope="col">Status</th>
+              <th scope="col">WhatsApp</th>
+            </tr>
+          </thead>
+          <tbody data-booking-rows></tbody>
+        </table>
+      </div>
+      <p class="admin-empty-state" data-empty-state hidden></p>
+
+      <section class="admin-gallery-management" data-gallery-management aria-labelledby="gallery-management-title">
+        <div class="admin-gallery-heading">
+          <div>
+            <p class="eyebrow">Photo library</p>
+            <h2 id="gallery-management-title">Gallery management</h2>
+            <p class="admin-subtitle">Upload original designs to the public gallery or remove an existing gallery photo.</p>
+          </div>
+        </div>
+        <form class="admin-gallery-upload" data-gallery-upload-form>
+          <div class="admin-gallery-upload-controls">
+            <div class="field">
+              <label for="gallery-upload-category">Category</label>
+              <select id="gallery-upload-category" data-gallery-upload-category required>
+                <option value="bridal">Bridal</option>
+                <option value="engagement">Engagement</option>
+                <option value="simple">Simple</option>
+                <option value="traditional">Traditional</option>
+                <option value="party">Party</option>
+                <option value="arabic">Arabic</option>
+                <option value="baby-shower">Baby Shower</option>
+              </select>
+            </div>
+            <div class="field admin-gallery-file-field">
+              <label for="gallery-upload-files">Photos</label>
+              <input id="gallery-upload-files" data-gallery-upload-files type="file" accept="image/png,image/jpeg,image/webp" multiple required>
+              <small>PNG, JPG or WebP; up to 20 MB per image.</small>
+            </div>
+            <button class="admin-button" type="submit" data-gallery-upload-button>Upload photos</button>
+          </div>
+          <div class="admin-gallery-preview-grid" data-gallery-previews aria-live="polite"></div>
+          <p class="admin-feedback" data-gallery-upload-feedback role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="admin-gallery-library">
+          <div class="admin-gallery-library-heading">
+            <h3>Uploaded photos</h3>
+            <div class="field">
+              <label for="gallery-category-filter">Filter category</label>
+              <select id="gallery-category-filter" data-gallery-category-filter>
+                <option value="all">All categories</option>
+                <option value="bridal">Bridal</option>
+                <option value="engagement">Engagement</option>
+                <option value="simple">Simple</option>
+                <option value="traditional">Traditional</option>
+                <option value="party">Party</option>
+                <option value="arabic">Arabic</option>
+                <option value="baby-shower">Baby Shower</option>
+              </select>
+            </div>
+          </div>
+          <p class="admin-feedback" data-gallery-library-feedback role="status" aria-live="polite"></p>
+          <div class="admin-gallery-photo-grid" data-gallery-photos></div>
+        </div>
+      </section>
+
+      <section class="admin-request-management" data-admin-requests aria-labelledby="admin-requests-title">
+        <div class="admin-gallery-heading">
+          <div>
+            <p class="eyebrow">Customer messages</p>
+            <h2 id="admin-requests-title">Design Requests</h2>
+            <p class="admin-subtitle">Review customer details and update each request’s status.</p>
+          </div>
+        </div>
+        <div class="admin-controls" aria-label="Custom design request search and filters">
+          <div class="field admin-search-field">
+            <label for="design-request-search">Search design requests</label>
+            <input id="design-request-search" type="search" placeholder="Name, phone, email, service or location">
+          </div>
+          <div class="field admin-filter-field">
+            <label for="design-request-status-filter">Filter by status</label>
+            <select id="design-request-status-filter">
+              <option value="all">All statuses</option>
+              <option value="new">New</option>
+              <option value="under_review">Under Review</option>
+              <option value="accepted">Accepted</option>
+              <option value="rejected">Rejected</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <p class="admin-feedback" data-design-requests-feedback role="status" aria-live="polite"></p>
+        <div class="admin-table-wrap">
+          <table class="admin-table admin-request-table">
+            <caption class="sr-only">Custom mehendi design requests</caption>
+            <thead>
+              <tr>
+                <th scope="col">Customer</th>
+                <th scope="col">Phone</th>
+                <th scope="col">Email</th>
+                <th scope="col">Service</th>
+                <th scope="col">Event date</th>
+                <th scope="col">Event location</th>
+                <th scope="col">Reference photos</th>
+                <th scope="col">Requirements</th>
+                <th scope="col">Request ID</th>
+                <th scope="col">Submitted</th>
+                <th scope="col">Status</th>
+                <th scope="col">Contact</th>
+              </tr>
+            </thead>
+            <tbody data-design-request-rows></tbody>
+          </table>
+        </div>
+        <dialog class="admin-photo-dialog" data-design-photo-dialog aria-label="Customer reference photo preview">
+          <button class="lightbox-close" type="button" data-design-photo-close aria-label="Close reference photo">×</button>
+          <img data-design-photo-image alt="Customer reference design">
+          <p data-design-photo-caption></p>
+          <button class="admin-button" type="button" data-design-photo-download>Download reference photo</button>
+        </dialog>
+
+        <div class="admin-gallery-heading admin-enquiries-heading">
+          <div>
+            <p class="eyebrow">Contact form</p>
+            <h2>Customer Enquiries</h2>
+            <p class="admin-subtitle">Read customer messages and mark their follow-up status.</p>
+          </div>
+        </div>
+        <p class="admin-feedback" data-enquiries-feedback role="status" aria-live="polite"></p>
+        <div class="admin-table-wrap">
+          <table class="admin-table admin-request-table">
+            <caption class="sr-only">Customer enquiries and their follow-up status</caption>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Topic</th>
+                <th scope="col">Message</th>
+                <th scope="col">Submitted</th>
+                <th scope="col">Status</th>
+                <th scope="col">Reply</th>
+              </tr>
+            </thead>
+            <tbody data-enquiry-rows></tbody>
+          </table>
+        </div>
+        <div class="admin-gallery-heading admin-enquiries-heading">
+          <div>
+            <p class="eyebrow">Delivery monitoring</p>
+            <h2>Email Notifications</h2>
+            <p class="admin-subtitle">Recent email notification attempts and any delivery errors.</p>
+          </div>
+        </div>
+        <p class="admin-feedback" data-notification-feedback role="status" aria-live="polite"></p>
+        <div class="admin-table-wrap">
+          <table class="admin-table admin-request-table">
+            <caption class="sr-only">Recent email notification delivery status</caption>
+            <thead><tr><th scope="col">Type</th><th scope="col">Record ID</th><th scope="col">Status</th><th scope="col">Error</th><th scope="col">Updated</th></tr></thead>
+            <tbody data-notification-rows></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <main class="admin-verification" data-verification-state aria-live="polite">
+    <p class="eyebrow">Private workspace</p>
+    <h1>Verifying admin access</h1>
+    <p data-verification-message>Please wait while your account is checked.</p>
+    <a class="admin-back-link" href="admin-login.html">Go to admin sign in</a>
+  </main>
+</body>
+</html>
