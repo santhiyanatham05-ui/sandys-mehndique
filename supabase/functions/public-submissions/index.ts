@@ -248,10 +248,13 @@ const saveSubmission = async (
 Deno.serve(async (request: Request) => {
   const origin = request.headers.get("origin") || "";
   const allowedOrigins = new Set(
-    (Deno.env.get("ALLOWED_ORIGINS") || "")
-      .split(",")
-      .map(normalizeOrigin)
-      .filter(Boolean)
+    [
+      "https://sandys-mehndique.pages.dev",
+      ...(Deno.env.get("ALLOWED_ORIGINS") || "")
+        .split(",")
+        .map(normalizeOrigin)
+        .filter(Boolean)
+    ]
   );
   const normalizedOrigin = normalizeOrigin(origin);
   const allowed = Boolean(normalizedOrigin) && allowedOrigins.has(normalizedOrigin);
